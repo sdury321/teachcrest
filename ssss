@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachCrest Ltd | Education Recruitment Specialists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D2145;--navy2:#1A3464;--teal:#007B7B;--teal2:#009999;
+  --teal-lt:#E6F5F5;--teal-mid:#B3DEDE;--gold:#B5821A;
+  --white:#FFFFFF;--off:#F8FAFC;--light:#EEF2F7;--border:#D8E2EF;
+  --gray:#4A5568;--gray2:#718096;--dark:#1A202C;
+  --ff:'Playfair Display',Georgia,serif;--fb:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--white);color:var(--dark);overflow-x:hidden;line-height:1.6}
+.cookie{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:var(--navy);border-top:3px solid var(--teal2);padding:16px 5%;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cookie p{font-size:13px;color:rgba(255,255,255,0.75);flex:1;min-width:200px}
+.cookie a{color:var(--teal2);text-decoration:none}
+.ck-btns{display:flex;gap:10px;flex-shrink:0}
+.ca{background:var(--teal2);color:var(--white);border:none;padding:9px 22px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--fb)}
+.cr{background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);padding:9px 22px;border-radius:6px;font-size:13px;cursor:pointer;font-family:var(--fb)}
+.cookie.gone{display:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 12px rgba(13,33,69,0.07)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.li{width:40px;height:40px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.li svg{width:22px;height:22px;fill:none;stroke:var(--teal2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lt{display:flex;flex-direction:column;gap:1px}
+.ln{font-family:var(--ff);font-size:20px;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-0.3px}
+.ln span{color:var(--teal)}
+.ltag{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray2);font-weight:500}
+.nl{display:flex;align-items:center;gap:4px;list-style:none}
+.nl a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.18s}
+.nl a:hover{background:var(--light);color:var(--navy)}
+.nl a.active{color:var(--teal);background:var(--teal-lt)}
+.ncta{background:var(--teal)!important;color:var(--white)!important;font-weight:600!important}
+.ncta:hover{background:var(--teal2)!important}
+
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.hbg span{display:block;width:23px;height:2px;background:var(--navy);border-radius:2px;transition:all 0.3s}
+.mn{display:none;position:fixed;top:72px;left:0;right:0;background:var(--white);z-index:99;border-bottom:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,0.08);padding:12px 0}
+.mn.open{display:block}
+.mn a{display:block;padding:13px 5%;color:var(--gray);text-decoration:none;font-size:15px;font-weight:500;border-bottom:1px solid var(--light)}
+.mn a:hover{color:var(--teal);background:var(--teal-lt)}
+.mncta{background:var(--teal)!important;color:var(--white)!important;margin:12px 5% 4px!important;border-radius:8px!important;text-align:center!important;font-weight:600!important;border-bottom:none!important}
+
+.page{display:none;padding-top:72px;min-height:100vh}
+.page.active{display:block}
+section{padding:88px 5%}
+.w{max-width:1180px;margin:0 auto}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.lbl::before{content:'';width:20px;height:2px;background:var(--teal);border-radius:2px}
+h2.sh{font-family:var(--ff);font-size:clamp(30px,3.8vw,48px);font-weight:700;color:var(--navy);line-height:1.15;margin-bottom:18px;letter-spacing:-0.5px}
+.sub{font-size:17px;line-height:1.8;color:var(--gray);max-width:580px;margin-bottom:52px;font-weight:300}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--white);padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;font-family:var(--fb)}
+.btn:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,123,123,0.25)}
+.btn-nv{background:var(--navy)}.btn-nv:hover{background:var(--navy2)}
+.btn-wh{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:var(--white)}.btn-wh:hover{background:rgba(255,255,255,0.2)}
+
+.hero{background:var(--navy);padding:100px 5% 90px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,153,153,0.15) 0%,transparent 60%)}
+.hero::after{content:'';position:absolute;top:0;right:0;width:50%;bottom:0;background-image:radial-gradient(circle,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:32px 32px}
+.hw{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}
+.hey{display:inline-flex;align-items:center;gap:10px;background:rgba(0,153,153,0.15);border:1px solid rgba(0,153,153,0.3);color:rgba(255,255,255,0.85);padding:7px 18px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:28px}
+.hey .dot{width:6px;height:6px;background:var(--teal2);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-family:var(--ff);font-size:clamp(40px,5.5vw,64px);font-weight:800;line-height:1.08;color:var(--white);margin-bottom:24px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--teal2);font-style:normal}
+.hero-sub{font-size:18px;line-height:1.8;color:rgba(255,255,255,0.68);margin-bottom:40px;font-weight:300}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.hpanel{background:rgba(255,255,255,0.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.hstat{display:flex;align-items:center;gap:14px;padding:16px 18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+.hsi{width:42px;height:42px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.hsv{font-family:var(--ff);font-size:20px;font-weight:700;color:var(--white);line-height:1}
+.hsl{font-size:12px;color:rgba(255,255,255,0.48);margin-top:3px}
+
+.trust{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--gray)}
+.td{width:1px;height:18px;background:var(--border)}
+
+.dual{background:var(--white);padding:80px 5%}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto}
+.dc{border-radius:18px;padding:44px 38px;text-decoration:none;display:block;transition:transform 0.25s,box-shadow 0.25s;position:relative;overflow:hidden}
+.dc:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.14)}
+.dc.sch{background:var(--navy)}.dc.tch{background:var(--teal)}
+.dc::after{content:'';position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.dc-ico{font-size:30px;margin-bottom:18px;display:block}
+.dc h3{font-family:var(--ff);font-size:23px;font-weight:700;color:var(--white);margin-bottom:10px}
+.dc p{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:26px;font-weight:300}
+.dc-lk{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.88);font-size:14px;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.3);padding-bottom:2px}
+
+.svc{background:var(--off);padding:88px 5%}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc{background:var(--white);border-radius:14px;padding:30px 26px;border:1px solid var(--border);transition:all 0.22s}
+.sc:hover{border-color:var(--teal-mid);box-shadow:0 8px 28px rgba(0,123,123,0.1);transform:translateY(-2px)}
+.sc-i{width:48px;height:48px;background:var(--teal-lt);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;border:1px solid var(--teal-mid)}
+.sc h3{font-family:var(--ff);font-size:17px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.sc p{font-size:14px;line-height:1.72;color:var(--gray)}
+
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tc{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:32px 28px;position:relative}
+.tc::before{content:'';position:absolute;top:0;left:28px;right:28px;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-mid));border-radius:0 0 3px 3px}
+.tc-s{color:var(--gold);font-size:14px;margin-bottom:14px;letter-spacing:2px}
+.tc-t{font-size:15px;line-height:1.75;color:var(--navy);font-style:italic;margin-bottom:22px}
+.tc-a{display:flex;align-items:center;gap:12px}
+.tc-av{width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:16px;font-weight:700;color:var(--white);flex-shrink:0}
+.tc-n{font-size:14px;font-weight:600;color:var(--navy)}
+.tc-r{font-size:12px;color:var(--gray2);margin-top:2px}
+
+.strip{background:var(--navy);padding:72px 5%;text-align:center}
+.strip h2{font-family:var(--ff);font-size:clamp(26px,3.5vw,42px);font-weight:700;color:var(--white);margin-bottom:14px;letter-spacing:-0.5px}
+.strip p{font-size:17px;color:rgba(255,255,255,0.6);margin-bottom:36px;max-width:440px;margin-left:auto;margin-right:auto;font-weight:300}
+.strip-b{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.ph{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);padding:88px 5% 72px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;right:-100px;top:-100px;width:380px;height:380px;border-radius:50%;background:rgba(0,153,153,0.1)}
+.ph-w{position:relative;z-index:2;max-width:720px}
+.ph-l{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--teal2);margin-bottom:18px}
+.ph h1{font-family:var(--ff);font-size:clamp(36px,5.5vw,60px);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.ph h1 span{color:var(--teal2)}
+.ph p{font-size:18px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:32px;max-width:560px;font-weight:300}
+.ph-b{display:flex;gap:12px;flex-wrap:wrap}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.two.mid{align-items:center}
+.fl{display:flex;flex-direction:column;gap:26px}
+.fi{display:flex;gap:16px;align-items:flex-start}
+.fi-i{flex-shrink:0;width:44px;height:44px;border-radius:11px;background:var(--teal-lt);border:1px solid var(--teal-mid);display:flex;align-items:center;justify-content:center;font-size:19px}
+.fi h3{font-family:var(--ff);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fi p{font-size:14px;line-height:1.7;color:var(--gray)}
+
+.pcard{background:var(--navy);border-radius:18px;padding:40px;position:relative;overflow:hidden}
+.pcard::after{content:'';position:absolute;bottom:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(0,153,153,0.1)}
+.pcard h3{font-family:var(--ff);font-size:20px;font-weight:700;color:var(--white);margin-bottom:28px;position:relative;z-index:1}
+.ps{display:flex;flex-direction:column;gap:0;position:relative;z-index:1}
+.pst{display:flex;gap:18px}
+.psl{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.psd{width:38px;height:38px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:15px;font-weight:700;color:var(--white);flex-shrink:0}
+.psln{flex:1;width:2px;background:rgba(0,153,153,0.25);min-height:28px;margin:3px 0}
+.psb{padding-top:7px;padding-bottom:24px}
+.psb h4{font-family:var(--ff);font-size:15px;font-weight:700;color:var(--white);margin-bottom:5px}
+.psb p{font-size:13px;line-height:1.65;color:rgba(255,255,255,0.5)}
+
+.cg2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cc{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:13px;padding:26px 20px;transition:all 0.22s}
+.cc:hover{background:rgba(0,153,153,0.12);border-color:rgba(0,153,153,0.35)}
+.cc .ci{font-size:22px;margin-bottom:13px}
+.cc h3{font-size:14px;font-weight:600;color:var(--white);margin-bottom:7px}
+.cc p{font-size:13px;color:rgba(255,255,255,0.48);line-height:1.6}
+
+.rt{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.rt th{background:var(--navy);color:var(--white);padding:14px 18px;text-align:left;font-size:13px;font-weight:600;letter-spacing:0.04em}
+.rt td{padding:13px 18px;font-size:14px;color:var(--dark);border-bottom:1px solid var(--border)}
+.rt tr:last-child td{border-bottom:none}
+.rt tr:nth-child(even) td{background:var(--off)}
+.rt td:nth-child(2),.rt td:nth-child(3){font-weight:600;color:var(--teal)}
+
+.rsg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rs{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px 26px;position:relative;overflow:hidden;transition:box-shadow 0.2s}
+.rs:hover{box-shadow:0 8px 28px rgba(0,0,0,0.08)}
+.rs::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal)}
+.rsn{font-family:var(--ff);font-size:42px;font-weight:800;color:var(--teal-mid);line-height:1;margin-bottom:14px}
+.rs h3{font-family:var(--ff);font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.rs p{font-size:14px;line-height:1.7;color:var(--gray)}
+
+.asg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:60px}
+.as{background:var(--off);border:1px solid var(--border);border-radius:14px;padding:32px 20px;text-align:center}
+.asv{font-family:var(--ff);font-size:42px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:8px}
+.asd{font-size:14px;color:var(--gray);font-weight:400;line-height:1.5}
+
+.mission{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:20px;padding:52px;text-align:center;margin:56px 0;position:relative;overflow:hidden}
+.mission::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(0,153,153,0.1)}
+.mission h3{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal2);margin-bottom:18px}
+.mission p{font-family:var(--ff);font-size:clamp(20px,2.8vw,28px);font-weight:700;color:var(--white);line-height:1.5;max-width:720px;margin:0 auto;position:relative;z-index:1}
+
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vc{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:32px 26px;transition:all 0.22s}
+.vc:hover{border-color:var(--teal-mid);box-shadow:0 8px 28px rgba(0,123,123,0.08)}
+.vi{width:50px;height:50px;background:var(--teal-lt);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;border:1px solid var(--teal-mid)}
+.vc h3{font-family:var(--ff);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.vc p{font-size:14px;line-height:1.72;color:var(--gray)}
+
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--white);border-radius:13px;padding:26px 22px;border:1px solid var(--border);transition:all 0.22s}
+.rc:hover{border-color:var(--teal-mid);box-shadow:0 6px 24px rgba(0,123,123,0.09);transform:translateY(-2px)}
+.rc-e{font-size:26px;margin-bottom:13px}
+.rc h3{font-family:var(--ff);font-size:16px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.rc p{font-size:13px;line-height:1.68;color:var(--gray)}
+
+.cg{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start}
+.cic{display:flex;flex-direction:column;gap:16px}
+.ccard{background:var(--off);border:1px solid var(--border);border-radius:13px;padding:22px 20px;display:flex;align-items:flex-start;gap:14px}
+.cico{width:42px;height:42px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ccard h4{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray2);margin-bottom:4px}
+.ccard p,.ccard a{font-size:15px;font-weight:600;color:var(--navy);text-decoration:none}
+.ccard a:hover{color:var(--teal)}
+
+.cf{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.cf h3{font-family:var(--ff);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.cf-s{font-size:14px;color:var(--gray2);margin-bottom:28px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fgp{display:flex;flex-direction:column;gap:7px}
+.fgp.full{grid-column:1/-1}
+.fgp label{font-size:13px;font-weight:600;color:var(--navy)}
+.fgp input,.fgp select,.fgp textarea{padding:12px 16px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;font-family:var(--fb);color:var(--dark);background:var(--off);transition:border-color 0.2s;outline:none;width:100%}
+.fgp input:focus,.fgp select:focus,.fgp textarea:focus{border-color:var(--teal);background:var(--white)}
+.fgp textarea{resize:vertical;min-height:110px}
+.fsub{background:var(--teal);color:var(--white);border:none;padding:14px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--fb);transition:all 0.2s;width:100%;margin-top:6px}
+.fsub:hover{background:var(--teal2)}
+.fok{display:none;background:#EAF7EE;border:1px solid #52C47D;border-radius:9px;padding:14px 18px;color:#1A6B3C;font-size:14px;font-weight:500;margin-top:14px;text-align:center}
+
+.leg{max-width:780px;margin:0 auto;padding:72px 5%}
+.leg h1{font-family:var(--ff);font-size:clamp(34px,5vw,48px);font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:-0.5px}
+.leg .lu{font-size:13px;color:var(--gray2);margin-bottom:44px;border-bottom:1px solid var(--border);padding-bottom:28px}
+.leg h2{font-family:var(--ff);font-size:22px;font-weight:700;color:var(--navy);margin:36px 0 12px}
+.leg h3{font-family:var(--ff);font-size:16px;font-weight:700;color:var(--navy);margin:22px 0 8px}
+.leg p{font-size:15px;line-height:1.8;color:#4A5568;margin-bottom:14px}
+.leg ul{margin-left:22px;margin-bottom:14px}
+.leg ul li{font-size:15px;line-height:1.8;color:#4A5568;margin-bottom:5px}
+.leg a{color:var(--teal);text-decoration:none}
+
+footer{background:var(--navy);padding:60px 5% 32px;border-top:3px solid var(--teal)}
+.fgrd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.fbr p{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.42);margin-top:14px;max-width:270px}
+.fbreg{font-size:12px;color:rgba(255,255,255,0.28);margin-top:10px;line-height:1.6}
+.fc h4{font-size:11px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:18px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fc ul a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:14px;transition:color 0.2s}
+.fc ul a:hover{color:var(--teal2)}
+.fbot{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.fcp{font-size:13px;color:rgba(255,255,255,0.32)}
+.fbdg{display:flex;gap:8px;flex-wrap:wrap}
+.fbd{font-size:11px;color:rgba(255,255,255,0.38);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:5px;padding:4px 10px;font-weight:500;letter-spacing:0.06em}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+
+@media(max-width:1024px){.cg2{grid-template-columns:repeat(2,1fr)}.asg{grid-template-columns:repeat(2,1fr)}.fgrd{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:768px){
+  nav{padding:0 4%;height:64px}.nl{display:none}.hbg{display:flex}.mn{top:64px}.page{padding-top:64px}
+  .hero{padding:72px 4% 60px}.hw{grid-template-columns:1fr}.hpanel{display:none}
+  .hero h1{font-size:36px;letter-spacing:-0.5px}.hero-sub{font-size:16px}
+  .hbtns{flex-direction:column}.hbtns a{text-align:center}
+  .trust{gap:12px;padding:14px 4%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  .ti{flex-shrink:0}.td{display:none}
+  section{padding:60px 4%}.dual{padding:60px 4%}
+  .dg,.two,.sg,.tg,.rg,.cg2,.rsg,.vg,.cg,.fgrd{grid-template-columns:1fr}
+  .asg,.fg{grid-template-columns:1fr 1fr}
+  .ph{padding:72px 4% 56px}.mission{padding:36px 24px}
+  .fbot{flex-direction:column;align-items:flex-start}
+  .strip-b{flex-direction:column;align-items:center}
+}
+@media(max-width:480px){.asg{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.hero h1{font-size:30px}h2.sh{font-size:28px}}
+</style>
+</head>
+<body>
+
+<div class="cookie" id="ck">
+  <p>We use cookies to improve your experience. By continuing to browse you agree to our use of cookies. <a href="#" onclick="gp('privacy');return false">Read our Privacy Policy</a>.</p>
+  <div class="ck-btns"><button class="ca" onclick="ac()">Accept</button><button class="cr" onclick="rc()">Reject</button></div>
+</div>
+
+<nav>
+  <a href="#" class="logo" onclick="gp('home');return false">
+    <div class="li"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="lt"><div class="ln">Teach<span>Crest</span></div><div class="ltag">Education Recruitment</div></div>
+  </a>
+  <ul class="nl">
+    <li><a href="#" onclick="gp('schools');return false" data-p="schools">For Schools</a></li>
+    <li><a href="#" onclick="gp('teachers');return false" data-p="teachers">For Teachers</a></li>
+    <li><a href="#" onclick="gp('compliance');return false" data-p="compliance">Compliance</a></li>
+    <li><a href="#" onclick="gp('about');return false" data-p="about">About Us</a></li>
+    <li><a href="#" onclick="gp('contact');return false" data-p="contact" class="ncta">Contact Us</a></li>
+  </ul>
+  <button class="hbg" id="hb" onclick="tm()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mn" id="mn">
+  <a href="#" onclick="gp('schools');cm();return false">For Schools</a>
+  <a href="#" onclick="gp('teachers');cm();return false">For Teachers</a>
+  <a href="#" onclick="gp('compliance');cm();return false">Compliance</a>
+  <a href="#" onclick="gp('about');cm();return false">About Us</a>
+  <a href="#" onclick="gp('contact');cm();return false" class="mncta">Contact Us</a>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="p-home">
+  <div class="hero">
+    <div class="hw">
+      <div>
+        <div class="hey"><span class="dot"></span>UK Education Recruitment Specialists</div>
+        <h1>Where great <em>educators</em> meet great schools</h1>
+        <p class="hero-sub">TeachCrest connects outstanding teachers, teaching assistants, and SEN specialists with schools across the UK. Full KCSiE compliance on every placement, every time.</p>
+        <div class="hbtns">
+          <a href="#" class="btn" onclick="gp('schools');return false">I Need Staff</a>
+          <a href="#" class="btn btn-wh" onclick="gp('teachers');return false">Find Teaching Work</a>
+        </div>
+      </div>
+      <div class="hpanel">
+        <div class="hstat"><div class="hsi">⚡</div><div><div class="hsv">2 hours</div><div class="hsl">Average supply confirmation</div></div></div>
+        <div class="hstat"><div class="hsi">✅</div><div><div class="hsv">100%</div><div class="hsl">KCSiE compliant placements</div></div></div>
+        <div class="hstat"><div class="hsi">🆓</div><div><div class="hsv">Free</div><div class="hsl">Candidate registration</div></div></div>
+        <div class="hstat"><div class="hsi">📅</div><div><div class="hsv">Weekly</div><div class="hsl">Pay for supply workers</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="trust">
+    <div class="ti">✅ Enhanced DBS on every candidate</div><div class="td"></div>
+    <div class="ti">📋 KCSiE 2025 Compliant</div><div class="td"></div>
+    <div class="ti">🎓 QTS and QTLS Verified</div><div class="td"></div>
+    <div class="ti">🏫 Primary, Secondary and SEN</div><div class="td"></div>
+    <div class="ti">🤝 REC Member</div><div class="td"></div>
+    <div class="ti">💷 Weekly Pay for Workers</div>
+  </div>
+  <div class="dual">
+    <div class="dg">
+      <a href="#" class="dc sch" onclick="gp('schools');return false"><span class="dc-ico">🏫</span><h3>I Need Staff</h3><p>Same-day supply cover, long-term placements, and permanent recruitment for your school. Fully compliant candidates, confirmed fast.</p><div class="dc-lk">Find out how we can help →</div></a>
+      <a href="#" class="dc tch" onclick="gp('teachers');return false"><span class="dc-ico">🎓</span><h3>I Want to Teach</h3><p>Supply, long-term, and permanent roles across London and the UK. You choose when and where you work. Register free today.</p><div class="dc-lk">Register with TeachCrest →</div></a>
+    </div>
+  </div>
+  <section class="svc">
+    <div class="w">
+      <div class="lbl">What We Do</div>
+      <h2 class="sh">Everything your school needs, in one place</h2>
+      <p class="sub">From a 7am supply call to a permanent headteacher appointment, TeachCrest handles it all with the same level of care and compliance.</p>
+      <div class="sg">
+        <div class="sc rv"><div class="sc-i">⚡</div><h3>Same-Day Supply</h3><p>Call us by 7:30am and we confirm a cleared, qualified teacher or TA before your 9am register. Fast, reliable, and fully compliant on every booking.</p></div>
+        <div class="sc rv"><div class="sc-i">📅</div><h3>Long-Term Cover</h3><p>Week-to-term cover for maternity, extended illness, or vacancy gaps. Subject-matched educators placed consistently throughout your assignment.</p></div>
+        <div class="sc rv"><div class="sc-i">🎓</div><h3>Permanent Recruitment</h3><p>Full search and selection for classroom teachers, middle leaders, and senior leadership. We manage the whole process from advertising to offer.</p></div>
+        <div class="sc rv"><div class="sc-i">🧩</div><h3>SEN Placements</h3><p>Specialist practitioners for SEMH, ASD, PMLD, and complex needs settings. We take SEN matching seriously and never rush the process.</p></div>
+        <div class="sc rv"><div class="sc-i">🏛️</div><h3>MAT Partnerships</h3><p>Preferred supplier agreements for Multi-Academy Trusts. One agreement, consistent quality, and a dedicated account manager across all your schools.</p></div>
+        <div class="sc rv"><div class="sc-i">👑</div><h3>Executive Search</h3><p>Confidential search for Headteachers, Deputy Heads, and Directors of Education. Discreet, thorough, and effective throughout.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="strip"><h2>Ready to get started?</h2><p>Whether you need a teacher tomorrow morning or your next permanent hire, we are here to help.</p><div class="strip-b"><a href="#" class="btn" onclick="gp('contact');return false">Get in Touch Today</a><a href="tel:07983121977" class="btn btn-wh">📞 07983121977</a></div></div>
+</div>
+
+<!-- SCHOOLS -->
+<div class="page" id="p-schools">
+  <div class="ph"><div class="ph-w"><div class="ph-l">For Schools and MATs</div><h1>Staffing solutions that keep your <span>classrooms covered</span></h1><p>From same-day supply cover to permanent senior leadership, TeachCrest delivers pre-cleared, qualified candidates fast. No compromises on safeguarding, ever.</p><div class="ph-b"><a href="#" class="btn" onclick="gp('contact');return false">Get in Touch</a><a href="#" class="btn btn-wh" onclick="gp('compliance');return false">Our Compliance</a></div></div></div>
+  <section style="background:var(--white)">
+    <div class="w">
+      <div class="lbl">Our Services</div>
+      <h2 class="sh">Everything from 7am supply to permanent headteachers</h2>
+      <p class="sub">Every service is backed by full KCSiE compliance. No candidate enters your school without a verified compliance file.</p>
+      <div class="two">
+        <div class="fl">
+          <div class="fi rv"><div class="fi-i">⚡</div><div><h3>Same-Day Supply Cover</h3><p>Call us by 7:30am and we confirm a cleared, qualified teacher or TA for your 9am register. Our candidate pool is always active and always ready.</p></div></div>
+          <div class="fi rv"><div class="fi-i">📅</div><div><h3>Long-Term and Fixed-Term Cover</h3><p>Maternity cover, extended absence, or a gap between appointments. We place experienced educators matched to your timetable and pupils.</p></div></div>
+          <div class="fi rv"><div class="fi-i">🎓</div><div><h3>Permanent Recruitment</h3><p>From ECTs to Heads of Department, SENCOs, and senior leaders. We manage advertising, shortlisting, references, and compliance end to end.</p></div></div>
+          <div class="fi rv"><div class="fi-i">🧩</div><div><h3>SEN Specialist Placements</h3><p>A dedicated pool of practitioners experienced in SEMH, ASD, PMLD, and complex needs. We take time to match properly, not just fill the gap.</p></div></div>
+          <div class="fi rv"><div class="fi-i">🏛️</div><div><h3>MAT Preferred Supplier Agreements</h3><p>One agreement covering your entire trust. Consistent quality, centralised reporting, and a dedicated account manager across all schools.</p></div></div>
+          <div class="fi rv"><div class="fi-i">👑</div><div><h3>Executive and SLT Search</h3><p>Confidential search for Headteachers, Deputy Heads, and Directors. Discreet and effective, protecting your school's reputation throughout.</p></div></div>
+        </div>
+        <div class="pcard rv"><h3>How it works for schools</h3><div class="ps">
+          <div class="pst"><div class="psl"><div class="psd">1</div><div class="psln"></div></div><div class="psb"><h4>Contact us with your requirement</h4><p>Call, email, or use our online form. Tell us the role, date, key stage, and any specific requirements.</p></div></div>
+          <div class="pst"><div class="psl"><div class="psd">2</div><div class="psln"></div></div><div class="psb"><h4>We match the right candidate</h4><p>We search our compliance-cleared pool and confirm the best available match for your school.</p></div></div>
+          <div class="pst"><div class="psl"><div class="psd">3</div><div class="psln"></div></div><div class="psb"><h4>Receive your booking confirmation</h4><p>Written confirmation with the candidate's name, role, date, and full compliance evidence.</p></div></div>
+          <div class="pst"><div class="psl"><div class="psd">4</div></div><div class="psb"><h4>Feedback and clear invoicing</h4><p>We follow up after every placement. Invoices issued weekly on clear 14-day payment terms.</p></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+  <div class="strip"><h2>Ready to work with TeachCrest?</h2><p>No obligation. Just a straightforward conversation about your school's staffing needs.</p><div class="strip-b"><a href="#" class="btn" onclick="gp('contact');return false">Get in Touch</a><a href="tel:07983121977" class="btn btn-wh">📞 07983121977</a><a href="mailto:TeachCrestEducation@gmail.com" class="btn btn-wh">✉️ Email Us</a></div></div>
+</div>
+
+<!-- TEACHERS -->
+<div class="page" id="p-teachers">
+  <div class="ph"><div class="ph-w"><div class="ph-l">For Teachers and Education Professionals</div><h1>Find work <span>you will love.</span> Start in 4 steps.</h1><p>Whether you want flexible supply work, a long-term placement, or your next permanent role, TeachCrest puts you in control. Register once and we will do the rest.</p><div class="ph-b"><a href="#" class="btn" onclick="gp('contact');return false">Register Now</a><a href="tel:07983121977" class="btn btn-wh">📞 07983121977</a></div></div></div>
+  <section style="background:var(--off)">
+    <div class="w">
+      <div class="lbl">Roles Available</div>
+      <h2 class="sh">Whatever your role, we have opportunities for you</h2>
+      <p class="sub">We place educators across primary schools, secondary schools, and SEN settings throughout London and the wider UK.</p>
+      <div class="rg">
+        <div class="rc rv"><div class="rc-e">📅</div><h3>Daily Supply</h3><p>Flexible day-to-day work across local schools. Perfect if you want variety, balance, or to explore different settings. Paid every Friday.</p></div>
+        <div class="rc rv"><div class="rc-e">📆</div><h3>Long-Term Cover</h3><p>Week-to-term placements covering maternity, illness, or vacancies. Regular income and continuity without giving up your flexibility.</p></div>
+        <div class="rc rv"><div class="rc-e">🎓</div><h3>Permanent Positions</h3><p>Ready to settle in? We match you with permanent roles that suit your subject, career stage, and preferred school culture.</p></div>
+        <div class="rc rv"><div class="rc-e">🧩</div><h3>SEN Specialist Roles</h3><p>SEMH, ASD, PMLD, and complex needs placements in specialist settings that value your skills and experience properly.</p></div>
+        <div class="rc rv"><div class="rc-e">📚</div><h3>Teaching Assistants</h3><p>Level 1 to HLTA roles across all key stages. School experience and the right attitude is all you need for Level 1 roles.</p></div>
+        <div class="rc rv"><div class="rc-e">🌍</div><h3>International Teachers</h3><p>Qualified overseas teacher? We support DfE registration, QTS recognition, and finding the right school to launch your UK career.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--white)">
+    <div class="w">
+      <div class="lbl">Pay Rates</div>
+      <h2 class="sh">Competitive London daily rates</h2>
+      <p class="sub" style="margin-bottom:32px">Rates below are indicative pay before tax. Exact rates depend on your experience, qualifications, and assignment type.</p>
+      <table class="rt rv"><thead><tr><th>Role</th><th>Supply (daily)</th><th>Long-Term (daily)</th></tr></thead><tbody>
+        <tr><td>Qualified Teacher (QTS/QTLS)</td><td>£160 to £230</td><td>£150 to £215</td></tr>
+        <tr><td>Unqualified Teacher / Instructor</td><td>£120 to £160</td><td>£110 to £150</td></tr>
+        <tr><td>Higher Level TA (HLTA)</td><td>£140 to £175</td><td>£130 to £165</td></tr>
+        <tr><td>Teaching Assistant (Level 1 to 3)</td><td>£105 to £145</td><td>£95 to £135</td></tr>
+        <tr><td>SEN / 1:1 Support Worker</td><td>£105 to £150</td><td>£100 to £140</td></tr>
+        <tr><td>Cover Supervisor</td><td>£110 to £145</td><td>£105 to £135</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  <section style="background:var(--off)">
+    <div class="w">
+      <div class="lbl">How to Register</div>
+      <h2 class="sh">4 simple steps to get started</h2>
+      <p class="sub" style="margin-bottom:36px">Registration is completely free. Your dedicated consultant will guide you through every step.</p>
+      <div class="rsg">
+        <div class="rs rv"><div class="rsn">01</div><h3>📞 Get in touch</h3><p>Call 07983121977 or email TeachCrestEducation@gmail.com. We respond within 24 hours and are happy to answer any questions before you commit to anything.</p></div>
+        <div class="rs rv"><div class="rsn">02</div><h3>📋 Complete your registration form</h3><p>We send you our candidate registration and compliance form. Fill in your personal details, qualifications, employment history, availability, and work preferences. Fully guided throughout.</p></div>
+        <div class="rs rv"><div class="rsn">03</div><h3>🔒 Submit your compliance documents</h3><p>We guide you through every required check, all completely free. Enhanced DBS, proof of ID and right to work, your QTS certificate if applicable, and two professional references. We handle the complexity.</p></div>
+        <div class="rs rv"><div class="rsn">04</div><h3>✅ Meet your consultant and start working</h3><p>A quick call with your dedicated TeachCrest consultant. We learn your preferences and match you with schools you will actually want to work in. You always have the final say on every single booking.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:40px"><a href="#" class="btn" onclick="gp('contact');return false">Start Your Registration</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- COMPLIANCE -->
+<div class="page" id="p-compliance">
+  <div class="ph"><div class="ph-w"><div class="ph-l">Safeguarding and Compliance</div><h1>Compliance is not a checkbox. <span>It is our foundation.</span></h1><p>Every candidate placed through TeachCrest holds a complete, verified compliance file before setting foot in any school. No exceptions, no shortcuts, no compromises.</p></div></div>
+  <section style="background:var(--navy)">
+    <div class="w">
+      <div class="lbl" style="color:var(--teal2)">What We Check</div>
+      <h2 class="sh" style="color:var(--white)">Full KCSiE 2025 compliance on every placement</h2>
+      <p class="sub" style="color:rgba(255,255,255,0.55);margin-bottom:44px">Our compliance process is built around the latest statutory guidance from the Department for Education. Every check is completed and verified before any candidate is placed.</p>
+      <div class="cg2">
+        <div class="cc rv"><div class="ci">🔒</div><h3>Enhanced DBS</h3><p>Every candidate holds a current Enhanced DBS certificate. We recommend Update Service registration for instant re-checks by schools.</p></div>
+        <div class="cc rv"><div class="ci">📜</div><h3>QTS and QTLS Verification</h3><p>Qualified Teacher Status verified through the DfE Employer Access system for every teaching candidate before placement.</p></div>
+        <div class="cc rv"><div class="ci">🚫</div><h3>Prohibition Check</h3><p>All teaching candidates are checked against the DfE Prohibition from Teaching list via Teacher Services before any placement.</p></div>
+        <div class="cc rv"><div class="ci">🌍</div><h3>Right to Work</h3><p>Full identity verification and right to work checks on every candidate. Original documents verified and copies retained securely on file.</p></div>
+        <div class="cc rv"><div class="ci">🌐</div><h3>Overseas Police Checks</h3><p>Required for candidates who have lived outside the UK for 3 or more consecutive months in the preceding 5 years.</p></div>
+        <div class="cc rv"><div class="ci">📋</div><h3>Professional References</h3><p>A minimum of two professional references, including the most recent employer, verified by telephone and held on file.</p></div>
+        <div class="cc rv"><div class="ci">🛡️</div><h3>KCSiE 2025</h3><p>Our entire process is designed in line with Keeping Children Safe in Education, updated annually to reflect the latest DfE guidance.</p></div>
+        <div class="cc rv"><div class="ci">🔏</div><h3>UK GDPR Compliant</h3><p>All candidate and school data is handled lawfully under UK GDPR. ICO registered. Full privacy notices provided to all parties.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--white)">
+    <div class="w">
+      <div class="two mid">
+        <div>
+          <div class="lbl">School Responsibilities</div>
+          <h2 class="sh">Your Single Central Record obligations</h2>
+          <p style="font-size:16px;line-height:1.8;color:var(--gray);margin-bottom:22px;font-weight:300">TeachCrest carries out thorough pre-placement compliance checks on every candidate. However, under KCSiE 2025, the school remains solely responsible for maintaining its own Single Central Record and must add each candidate to the SCR before they commence work on site.</p>
+          <p style="font-size:16px;line-height:1.8;color:var(--gray);margin-bottom:32px;font-weight:300">On request, we provide written confirmation that the required compliance checks have been completed for each candidate before every placement.</p>
+          <a href="#" class="btn" onclick="gp('contact');return false">Request Compliance Confirmation</a>
+        </div>
+        <div class="rv">
+          <div class="ib"><p>TeachCrest operates a <strong>zero tolerance policy</strong> on incomplete compliance files. No candidate is placed in any school until their file is fully completed and signed off. This is non-negotiable.</p></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:var(--off);border:1px solid var(--border);border-radius:12px;padding:20px 22px"><div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">Annual Review</div><p style="font-size:14px;color:var(--gray);line-height:1.65">Our compliance processes are reviewed annually in line with updated KCSiE guidance from the Department for Education.</p></div>
+            <div style="background:var(--off);border:1px solid var(--border);border-radius:12px;padding:20px 22px"><div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">Full Documentation</div><p style="font-size:14px;color:var(--gray);line-height:1.65">All compliance evidence is stored securely and written confirmation is available to schools on request before every placement.</p></div>
+            <div style="background:var(--off);border:1px solid var(--border);border-radius:12px;padding:20px 22px"><div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px">Ongoing Monitoring</div><p style="font-size:14px;color:var(--gray);line-height:1.65">Candidate DBS certificates are monitored via the Update Service where possible to ensure ongoing suitability throughout their time on our register.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about">
+  <div class="ph"><div class="ph-w"><div class="ph-l">About TeachCrest</div><h1>Built by people who <span>understand education.</span></h1><p>TeachCrest was founded on a simple belief. Schools deserve a recruitment partner that truly understands the education sector, and teachers deserve an agency that treats them as professionals, not just a number to fill a gap.</p></div></div>
+  <section style="background:var(--white)">
+    <div class="w">
+      <div class="asg rv">
+        <div class="as"><div class="asv">2hr</div><div class="asd">Average supply confirmation time</div></div>
+        <div class="as"><div class="asv">100%</div><div class="asd">KCSiE compliant placements</div></div>
+        <div class="as"><div class="asv">3</div><div class="asd">School types covered</div></div>
+        <div class="as"><div class="asv">Free</div><div class="asd">Candidate registration, always</div></div>
+      </div>
+      <div class="mission rv"><h3>Our Mission</h3><p>"To raise educational standards across the UK by connecting exceptional educators with the schools where they will have the greatest impact, with integrity, speed, and full safeguarding compliance at every step."</p></div>
+      <div class="lbl">Our Values</div>
+      <h2 class="sh">Three things we will never compromise on</h2>
+      <div class="vg" style="margin-top:32px">
+        <div class="vc rv"><div class="vi">🔒</div><h3>Compliance First</h3><p>Every placement is backed by a complete, verified KCSiE-compliant file. Safeguarding is not a process we follow. It is a value we hold.</p></div>
+        <div class="vc rv"><div class="vi">⚡</div><h3>Speed with Quality</h3><p>We confirm supply placements within 2 hours. We never sacrifice quality for speed. Our candidate pool is always ready because we build relationships before we need them.</p></div>
+        <div class="vc rv"><div class="vi">🤝</div><h3>Genuine Relationships</h3><p>Every school has a dedicated consultant. Every candidate is treated as an individual. We follow up after every placement because we genuinely care about the outcome.</p></div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--off)">
+    <div class="w">
+      <div class="two mid">
+        <div>
+          <div class="lbl">Who We Work With</div>
+          <h2 class="sh">Primary, secondary, and SEN schools across the UK</h2>
+          <p style="font-size:16px;line-height:1.8;color:var(--gray);margin-bottom:32px;font-weight:300">We work with state primary and secondary schools, academies, Multi-Academy Trusts, independent schools, special educational needs schools, and further education colleges.</p>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:500"><span style="color:var(--teal);font-size:18px;flex-shrink:0">✔</span>State primary and secondary schools</div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:500"><span style="color:var(--teal);font-size:18px;flex-shrink:0">✔</span>Academies and Multi-Academy Trusts</div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:500"><span style="color:var(--teal);font-size:18px;flex-shrink:0">✔</span>SEN and specialist schools</div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:500"><span style="color:var(--teal);font-size:18px;flex-shrink:0">✔</span>Independent and private schools</div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:500"><span style="color:var(--teal);font-size:18px;flex-shrink:0">✔</span>Further education and sixth form colleges</div>
+          </div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,0.05)" class="rv">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px">Get in touch</div>
+          <h3 style="font-family:var(--ff);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:14px">Let us introduce ourselves</h3>
+          <p style="font-size:15px;line-height:1.75;color:var(--gray);margin-bottom:28px;font-weight:300">Whether you are a school looking for staffing support or an educator looking for your next role, we would love to have a conversation. No obligation, no pressure.</p>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <a href="tel:07983121977" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-size:15px;font-weight:600"><span style="width:36px;height:36px;background:var(--teal-lt);border:1px solid var(--teal-mid);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">📞</span>07983121977</a>
+            <a href="mailto:TeachCrestEducation@gmail.com" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-size:15px;font-weight:600;word-break:break-all"><span style="width:36px;height:36px;background:var(--teal-lt);border:1px solid var(--teal-mid);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✉️</span>TeachCrestEducation@gmail.com</a>
+            <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gray2)"><span style="width:36px;height:36px;background:var(--teal-lt);border:1px solid var(--teal-mid);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🕒</span>Monday to Friday, 7am to 6pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact">
+  <div class="ph"><div class="ph-w"><div class="ph-l">Get in Touch</div><h1>We would love to <span>hear from you.</span></h1><p>Whether you are a school needing staff tomorrow morning or a teacher looking for your next role, get in touch and we will respond within 24 hours.</p></div></div>
+  <section style="background:var(--white)">
+    <div class="w">
+      <div class="cg">
+        <div>
+          <div class="lbl">Contact Details</div>
+          <h2 class="sh" style="font-size:32px;margin-bottom:28px">Speak to our team directly</h2>
+          <div class="cic">
+            <div class="ccard"><div class="cico">📞</div><div><h4>Phone</h4><a href="tel:07983121977">07983121977</a></div></div>
+            <div class="ccard"><div class="cico">✉️</div><div><h4>Email</h4><a href="mailto:TeachCrestEducation@gmail.com">TeachCrestEducation@gmail.com</a></div></div>
+            <div class="ccard"><div class="cico">🌐</div><div><h4>Website</h4><p>teachcrest.co.uk</p></div></div>
+            <div class="ccard"><div class="cico">🕒</div><div><h4>Opening Hours</h4><p>Monday to Friday, 7am to 6pm</p></div></div>
+          </div>
+          <div style="background:var(--teal-lt);border:1px solid var(--teal-mid);border-radius:12px;padding:22px;margin-top:22px"><div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px">For supply bookings</div><p style="font-size:14px;line-height:1.65;color:var(--gray)">For same-day supply bookings, call us before 7:30am and we will confirm a cleared candidate before your 9am register. For urgent bookings, always call rather than email.</p></div>
+        </div>
+        <div class="cf rv">
+          <h3>Send us a message</h3>
+          <div class="cf-s">Fill in the form below and we will respond within 24 hours.</div>
+          <div class="fg">
+            <div class="fgp"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+            <div class="fgp"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+            <div class="fgp full"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+            <div class="fgp full"><label>Phone Number</label><input type="tel" placeholder="07700 000000"></div>
+            <div class="fgp full"><label>I am enquiring as</label><select><option value="">Please select</option><option>A school or educational setting</option><option>A teacher or educator looking for work</option><option>A teaching assistant or support staff</option><option>Other</option></select></div>
+            <div class="fgp full"><label>Organisation or School Name (if applicable)</label><input type="text" placeholder="School or organisation name"></div>
+            <div class="fgp full"><label>Your Message</label><textarea placeholder="Tell us about your requirements, the role you are looking for, or any questions you have..."></textarea></div>
+          </div>
+          <button class="fsub" onclick="ds()">Send Message</button>
+          <div class="fok" id="fok">Thank you for your message. We will be in touch within 24 hours.</div>
+          <p style="font-size:12px;color:var(--gray2);margin-top:14px;line-height:1.6">By submitting this form you consent to TeachCrest Ltd contacting you regarding your enquiry. Your data is handled in accordance with our <a href="#" onclick="gp('privacy');return false" style="color:var(--teal)">Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRIVACY -->
+<div class="page" id="p-privacy">
+  <div class="leg">
+    <h1>Privacy Policy</h1>
+    <div class="lu">Last updated: May 2025 | TeachCrest Ltd</div>
+    <h2>1. Who We Are</h2><p>TeachCrest Ltd is an education recruitment agency registered in England and Wales. We are registered with the Information Commissioner's Office (ICO) as a Data Controller. Contact us at TeachCrestEducation@gmail.com or 07983121977.</p>
+    <h2>2. What Data We Collect</h2><p>We collect and process the following personal data:</p><ul><li>Name, address, date of birth, and contact details</li><li>National Insurance number and right to work documentation</li><li>Employment history, qualifications, and professional references</li><li>Enhanced DBS certificate details and compliance records</li><li>Bank details for payroll purposes where applicable</li><li>Health information where relevant to role suitability</li><li>For school contacts: name, job title, email, and phone number</li></ul>
+    <h2>3. How We Use Your Data</h2><p>We use your personal data to provide education recruitment services, including matching candidates with suitable roles, carrying out compliance checks required by law and by KCSiE, processing payroll for supply workers, and communicating with schools and candidates about placements and opportunities.</p>
+    <h2>4. Our Legal Basis</h2><p>We process personal data under the following lawful bases as defined by UK GDPR: performance of a contract, compliance with a legal obligation, and legitimate interests in providing recruitment services.</p>
+    <h2>5. How Long We Keep Your Data</h2><p>Candidate compliance files are retained for 6 years following the end of the last placement. School contact information is retained for the duration of our business relationship and for 3 years after the last contact.</p>
+    <h2>6. Sharing Your Data</h2><p>We share candidate information with schools only for the purpose of arranging placements. We share data with our DBS umbrella body for enhanced DBS processing. We do not sell personal data to any third party.</p>
+    <h2>7. Your Rights</h2><p>Under UK GDPR you have the right to access your data, have inaccurate data corrected, request erasure, object to processing, and data portability. Contact TeachCrestEducation@gmail.com to exercise any of these rights.</p>
+    <h2>8. Cookies</h2><p>Our website uses essential cookies to ensure it functions correctly, and analytics cookies only with your consent.</p>
+    <h2>9. Complaints</h2><p>Contact us at TeachCrestEducation@gmail.com or complain to the ICO at <a href="https://ico.org.uk" target="_blank">ico.org.uk</a> or by calling 0303 123 1113.</p>
+  </div>
+</div>
+
+<!-- TERMS -->
+<div class="page" id="p-terms">
+  <div class="leg">
+    <h1>Terms of Business Summary</h1>
+    <div class="lu">Last updated: May 2025 | Full terms available on request</div>
+    <p>This page provides a summary of our Terms of Business. Full Terms of Business are available by contacting TeachCrestEducation@gmail.com.</p>
+    <h2>1. Who We Are</h2><p>TeachCrest Ltd acts as an Employment Agency in relation to permanent placements and as an Employment Business in relation to supply and temporary placements, as defined by the Employment Agencies Act 1973 and the Conduct of Employment Agencies and Employment Businesses Regulations 2003.</p>
+    <h2>2. Our Fees</h2>
+    <h3>Permanent Placements</h3><p>Our fee for a successful permanent placement is 12 to 18 percent of the candidate's first year gross salary, depending on the role level. A minimum fee applies.</p>
+    <h3>Supply and Temporary Placements</h3><p>We charge a daily or weekly rate agreed at the point of booking. All rates are confirmed in writing before any placement commences. VAT is charged at the prevailing rate.</p>
+    <h2>3. Payment Terms</h2><p>Supply invoices are issued weekly in arrears and payable within 14 days. Permanent placement fees are invoiced on the candidate's start date and payable within 30 days.</p>
+    <h2>4. Compliance</h2><p>TeachCrest Ltd operates in full compliance with KCSiE 2025. Schools remain responsible for maintaining their own Single Central Record.</p>
+    <h2>5. Governing Law</h2><p>These Terms are governed by the laws of England and Wales.</p>
+    <h2>6. Full Terms</h2><p>Full Terms of Business are available on request. Contact TeachCrestEducation@gmail.com or call 07983121977.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="fgrd">
+    <div class="fbr">
+      <a href="#" class="logo" onclick="gp('home');return false" style="text-decoration:none">
+        <div class="li"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="lt"><div class="ln">Teach<span>Crest</span></div><div class="ltag" style="color:rgba(255,255,255,0.4)">Education Recruitment</div></div>
+      </a>
+      <p>Connecting outstanding educators with primary schools, secondary schools, and SEN settings across the UK. Compliance first, always.</p>
+      <div class="fbreg">TeachCrest Ltd | Registered in England and Wales<br>ICO Registered Data Controller | KCSiE 2025 Compliant</div>
+    </div>
+    <div class="fc"><h4>For Schools</h4><ul><li><a href="#" onclick="gp('schools');return false">Daily Supply Cover</a></li><li><a href="#" onclick="gp('schools');return false">Long-Term Placements</a></li><li><a href="#" onclick="gp('schools');return false">Permanent Recruitment</a></li><li><a href="#" onclick="gp('schools');return false">SEN Placements</a></li><li><a href="#" onclick="gp('schools');return false">MAT Partnerships</a></li></ul></div>
+    <div class="fc"><h4>For Educators</h4><ul><li><a href="#" onclick="gp('teachers');return false">Register with Us</a></li><li><a href="#" onclick="gp('teachers');return false">Supply Work</a></li><li><a href="#" onclick="gp('teachers');return false">Long-Term Roles</a></li><li><a href="#" onclick="gp('teachers');return false">Permanent Positions</a></li><li><a href="#" onclick="gp('teachers');return false">Pay Rates</a></li></ul></div>
+    <div class="fc"><h4>Company</h4><ul><li><a href="#" onclick="gp('about');return false">About Us</a></li><li><a href="#" onclick="gp('compliance');return false">Compliance</a></li><li><a href="#" onclick="gp('contact');return false">Contact Us</a></li><li><a href="#" onclick="gp('privacy');return false">Privacy Policy</a></li><li><a href="#" onclick="gp('terms');return false">Terms of Business</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <div class="fcp">© 2025 TeachCrest Ltd. All rights reserved. | <a href="#" onclick="gp('privacy');return false" style="color:rgba(255,255,255,0.35);text-decoration:none">Privacy Policy</a> | <a href="#" onclick="gp('terms');return false" style="color:rgba(255,255,255,0.35);text-decoration:none">Terms</a></div>
+    <div class="fbdg"><span class="fbd">KCSiE 2025</span><span class="fbd">UK GDPR</span><span class="fbd">REC Member</span><span class="fbd">ICO Registered</span></div>
+  </div>
+</footer>
+
+<script>
+function gp(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById('p-'+id);
+  if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  document.querySelectorAll('.nl a[data-p]').forEach(a=>{
+    a.classList.toggle('active',a.dataset.p===id);
+  });
+  setTimeout(rv,120);
+}
+function tm(){document.getElementById('mn').classList.toggle('open')}
+function cm(){document.getElementById('mn').classList.remove('open')}
+document.addEventListener('click',function(e){
+  const n=document.getElementById('mn'),b=document.getElementById('hb');
+  if(!n.contains(e.target)&&!b.contains(e.target))n.classList.remove('open');
+});
+function ac(){document.getElementById('ck').classList.add('gone');try{localStorage.setItem('tc_ck','y')}catch(e){}}
+function rc(){document.getElementById('ck').classList.add('gone');try{localStorage.setItem('tc_ck','n')}catch(e){}}
+try{if(localStorage.getItem('tc_ck'))document.getElementById('ck').classList.add('gone')}catch(e){}
+
+function rv(){
+  const els=document.querySelectorAll('.page.active .rv');
+  const ob=new IntersectionObserver(en=>{
+    en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ob.unobserve(e.target);}});
+  },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+  els.forEach(el=>{if(!el.classList.contains('on'))ob.observe(el);});
+}
+document.querySelectorAll('.rv').forEach(el=>{el.style.opacity='1';el.style.transform='none'});
+setTimeout(()=>{
+  document.querySelectorAll('.rv').forEach(el=>{el.style.opacity='';el.style.transform='';});
+  rv();
+},300);
+
+function ds(){const s=document.getElementById('fok');s.style.display='block';setTimeout(()=>{s.style.display='none'},6000);}
+</script>
+</body>
+</html>
